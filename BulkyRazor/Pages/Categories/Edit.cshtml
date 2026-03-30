@@ -1,0 +1,41 @@
+﻿@page
+@model BulkyRazor.Pages.Categories.EditModel
+
+<form method="post">
+    <input asp-for="CategoryEditObj.Id" hidden >
+    <div class="conatiner border p-3 mt-4">
+        <div class="row pb-2">
+            <h2 class="text-primary">
+                Edit Category
+            </h2>
+            <hr />
+        </div>
+        @* <div asp-validation-summary="All"></div> *@
+        <div class="mb-3 row">
+            <label asp-For="CategoryEditObj.Name" class="mb-1 p-0"></label>
+            <input asp-For="CategoryEditObj.Name" class="form-control" />
+            <span asp-validation-for="CategoryEditObj.Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3 row">
+            <label asp-For="CategoryEditObj.DisplayOrder" class="mb-1 p-0"></label>
+            <input asp-For="CategoryEditObj.DisplayOrder" class="form-control" />
+            <span asp-validation-for="CategoryEditObj.DisplayOrder" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="col-6 col-md-3">
+                <button type="submit" class="mt-3 btn btn-primary form-control">Update</button>
+            </div>
+            <div class="col-6 col-md-3">
+                <a asp-page="/categories/index" class="mt-3 btn btn-outline-primary form-control">Back</a>
+            </div>
+        </div>
+
+    </div>
+</form>
+
+@section Scripts
+{
+    @{
+        <partial name="_ValidationScriptsPartial" ; />
+    }
+}
